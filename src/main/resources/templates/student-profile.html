@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Student Profile</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:800px;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#007bff;
+    margin-bottom:30px;
+}
+
+.section-title{
+    font-size:24px;
+    font-weight:bold;
+    color:#003366;
+    border-bottom:2px solid #007bff;
+    padding-bottom:10px;
+    margin-bottom:25px;
+}
+
+.profile-row{
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+.label{
+    font-weight:bold;
+    color:#222;
+    display:inline-block;
+    width:180px;
+}
+
+.value{
+    color:#555;
+}
+
+.btn{
+    display:block;
+    width:220px;
+    margin:15px auto;
+    text-align:center;
+    color:white;
+    text-decoration:none;
+    padding:12px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.edit-btn{
+    background:#28a745;
+}
+
+.edit-btn:hover{
+    background:#218838;
+}
+
+.marksheet-btn{
+    background:#007bff;
+}
+
+.marksheet-btn:hover{
+    background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Profile</h1>
+
+    <div class="section-title">
+        Personal Information
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Name:</span>
+        <span class="value" th:text="${student.name}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Roll No:</span>
+        <span class="value" th:text="${student.rollNo}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Course:</span>
+        <span class="value" th:text="${student.course}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Email:</span>
+        <span class="value" th:text="${student.email}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Mobile:</span>
+        <span class="value" th:text="${student.mobile}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Date of Birth:</span>
+        <span class="value" th:text="${student.dob}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Blood Group:</span>
+        <span class="value" th:text="${student.bloodGroup}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Guardian Name:</span>
+        <span class="value" th:text="${student.guardianName}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Address:</span>
+        <span class="value" th:text="${student.address}"></span>
+    </div>
+
+    <div class="profile-row">
+        <span class="label">Qualification:</span>
+        <span class="value" th:text="${student.qualification}"></span>
+    </div>
+
+    <a th:href="@{'/edit-student/' + ${student.id}}"
+       class="btn edit-btn">
+       Edit Profile
+    </a>
+
+    <a th:href="@{'/marksheet/' + ${student.id}}"
+       class="btn marksheet-btn">
+       View Marksheet
+    </a>
+
+</div>
+
+</body>
+</html>

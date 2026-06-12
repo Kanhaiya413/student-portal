@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Marksheet</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:800px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#007bff;
+    margin-bottom:30px;
+}
+
+.info{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.cgpa{
+    font-size:22px;
+    font-weight:bold;
+    color:#28a745;
+    margin:20px 0;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    background:#007bff;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Marksheet</h1>
+
+    <div class="info">
+        <b>Name:</b>
+        <span th:text="${student.name}"></span>
+    </div>
+
+    <div class="info">
+        <b>Roll No:</b>
+        <span th:text="${student.rollNo}"></span>
+    </div>
+
+    <div th:if="${#lists.isEmpty(results)}">
+
+        <div class="cgpa">
+            CGPA: Result Not Uploaded Yet
+        </div>
+
+    </div>
+
+    <div th:if="${!#lists.isEmpty(results)}">
+
+        <div class="cgpa">
+            CGPA:
+            <span th:text="${results[0].cgpa}"></span>
+        </div>
+
+        <h3>Subjects & Marks</h3>
+
+        <table>
+
+            <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+            </tr>
+
+            <tr th:each="r : ${results}">
+                <td th:text="${r.subjectName}"></td>
+                <td th:text="${r.marks}"></td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <a th:href="@{'/student-profile/' + ${student.id}}"
+       class="back-btn">
+       Back To Profile
+    </a>
+
+</div>
+
+</body>
+</html>

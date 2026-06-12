@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Upload Result</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:800px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#007bff;
+    margin-bottom:30px;
+}
+
+.student-box{
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    box-sizing:border-box;
+}
+
+.subject-row{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.subject-row input{
+    flex:1;
+}
+
+.add-btn{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.save-btn{
+    width:100%;
+    padding:12px;
+    margin-top:20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.remove-btn{
+    background:red;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+</style>
+
+<script>
+
+function addSubject(){
+
+    let div = document.createElement("div");
+
+    div.className = "subject-row";
+
+    div.innerHTML = `
+        <input type="text"
+               name="subjectName"
+               placeholder="Subject Name"
+               required>
+
+        <input type="number"
+               name="marks"
+               placeholder="Marks"
+               required>
+
+        <button type="button"
+                class="remove-btn"
+                onclick="this.parentElement.remove()">
+                X
+        </button>
+    `;
+
+    document.getElementById("subjects")
+            .appendChild(div);
+}
+
+</script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Upload Student Result</h1>
+
+    <div class="student-box">
+
+        <b>Name:</b>
+        <span th:text="${student.name}"></span>
+
+        <br><br>
+
+        <b>Roll No:</b>
+        <span th:text="${student.rollNo}"></span>
+
+    </div>
+
+    <form action="/save-result" method="post">
+
+        <input type="hidden"
+               name="studentId"
+               th:value="${student.id}">
+
+        <label>Semester</label>
+        <input type="text"
+               name="semester"
+               placeholder="Semester 1"
+               required>
+
+        <label>CGPA</label>
+        <input type="text"
+               name="cgpa"
+               placeholder="8.45"
+               required>
+
+        <h3>Subjects</h3>
+
+        <div id="subjects">
+
+            <div class="subject-row">
+
+                <input type="text"
+                       name="subjectName"
+                       placeholder="Subject Name"
+                       required>
+
+                <input type="number"
+                       name="marks"
+                       placeholder="Marks"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                class="add-btn"
+                onclick="addSubject()">
+            + Add Subject
+        </button>
+
+        <button type="submit"
+                class="save-btn">
+            Save Result
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
